@@ -16,6 +16,7 @@ When you open the Ready to Demonstrate report, the extension adds a **🖨️ Pr
 - A checkbox for each skill so you can tick them off as Cubs demonstrate
 - An **Awarded** checkbox in each badge heading to sign off the whole badge
 - Badges where these are the **final requirements** highlighted in amber
+- An **Only show badges with final requirements** option that hides every other badge, and any youth who has none
 
 ### Progression Planner report
 

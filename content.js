@@ -109,6 +109,12 @@ th.req-num { width: 42px; }
 td.check, th.check { width: 84px; text-align: center; font-size: 1rem; }
 [data-personal-achievement] { display: none; }
 
+/* "Only final requirements" filter. !important beats the inline display set by the personal achievement toggle. */
+body:has(#final-only:checked) .badge:not(.final) { display: none !important; }
+body:has(#final-only:checked) .cub-page:not(:has(.badge.final)) { display: none; }
+/* Also hide youth whose only final badges are personal achievements that aren't being shown */
+body:has(#final-only:checked):has(#hide-pa:not(:checked)) .cub-page:not(:has(.badge.final:not([data-personal-achievement]))) { display: none; }
+
 @media print {
   .no-print { display: none !important; }
   body { padding: 8px; }
@@ -180,6 +186,10 @@ td.check, th.check { width: 84px; text-align: center; font-size: 1rem; }
   <label>
     <input type="checkbox" id="hide-pa" onchange="document.querySelectorAll('[data-personal-achievement]').forEach(function(el){el.style.display=this.checked?'block':'';}.bind(this))">
     Show personal achievement badges
+  </label>
+  <label>
+    <input type="checkbox" id="final-only">
+    Only show badges with final requirements
   </label>
 </div>
 ${cubSections}
